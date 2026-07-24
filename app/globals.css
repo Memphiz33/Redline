@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #FAFAF7;
+  --ink: #1A2332;
+  --ink-soft: #4A5468;
+  --ink-faint: #8A93A3;
+  --coral: #D64545;
+  --coral-soft: #F5DEDE;
+  --coral-text: #A32D2D;
+  --amber: #B8862B;
+  --amber-soft: #F5EBD8;
+  --amber-text: #8A6420;
+  --line: #E3E1D9;
+  --line-strong: #C9C6BA;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', 'Roboto Mono', Consolas, monospace;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', ui-sans-serif, sans-serif;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+.doc-font {
+  font-family: var(--font-mono);
+}
+
+@keyframes markIn {
+  from { background-size: 0% 100%; }
+  to { background-size: 100% 100%; }
+}
+
+.flag-mark {
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  animation: markIn 0.4s ease-out forwards;
+  cursor: pointer;
+  border-radius: 2px;
+  padding: 0 2px;
+  transition: filter 0.15s ease;
+}
+
+.flag-mark:hover {
+  filter: brightness(0.95);
+}
+
+.flag-mark.severity-high {
+  background-image: linear-gradient(var(--coral-soft), var(--coral-soft));
+  text-decoration: underline wavy var(--coral);
+  text-decoration-thickness: 1px;
+}
+
+.flag-mark.severity-medium {
+  background-image: linear-gradient(var(--amber-soft), var(--amber-soft));
+  text-decoration: underline wavy var(--amber);
+  text-decoration-thickness: 1px;
+}
+
+.flag-mark.severity-low {
+  background-image: linear-gradient(var(--line), var(--line));
+}
+
+.flag-mark.active {
+  outline: 1.5px solid currentColor;
+}
